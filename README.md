@@ -1,93 +1,49 @@
 # langchain_experiments
 
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.dataspartan.com/dataspartan/interns/deliverable/2024/uk/langchain_experiments.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.dataspartan.com/dataspartan/interns/deliverable/2024/uk/langchain_experiments/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+In this repository, we aim to design a conversation agent that can answer the users' questions accurately and efficiently using chat history retrieval, RAG, and agents. 
+This repository contains two folders, [Experiments](/home/kibaek.lee/working_folder/langchain_experiments/Experiments) and [POC](/home/kibaek.lee/working_folder/langchain_experiments/POC). 
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Experiments
+The Experiments contains the notebooks and scripts that test the functionality in langchain that support the purpose of our project. The folder [initial_testing](/home/kibaek.lee/working_folder/langchain_experiments/Experiments/Initial_testing) contains the tests on the basic functionalities including the RAG chains, pydantic functions, tools, and agents. Then we combined the functionalities to create an initial version of a chatbot in the folder [initial_chatbot](/home/kibaek.lee/working_folder/langchain_experiments/Experiments/Initial_chatbot). Afterwards, we investigated specifically the langchain pipelines for storing the conversation chat history using different methods.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+There is also a test_result folder that contains the set user questions and the responses generated by the llm when the different conversation history storage-retrieval methods are used.
+
+### POC
+With the testing results in the Experiments, we come up with a proof of concept for the notebook Q&A agent that is contained in the [POC](/home/kibaek.lee/working_folder/langchain_experiments/POC) folder. 
+
+The POC provides a document Q&A agent that allows the user to ask questions on the documents they have uploaded. In this stage of the project, we represented the notebook structure with identifiers given to each conversation between the human and the AI, and the content of each conversation can be changed by editing the question at that specific identifier. 
+
+The POC uses the structure and piplines powered by [LangChain](https://python.langchain.com/v0.2/docs/introduction/). It uses the gpt-4o-mini model for the main llm chain at the current stage, and it calls the customised tools when there is need. It also stores the past conversation history, and retrieves the suitable chat history at each conversation to help answer the question with required context. 
+
+In this project we customised a selection of tools to retrieve documents from the local store and answer different types of questions more effectively. The functionalities of the tools include searching on wikipedia, calling the documents uploaded by the users, performing Retrieval Augmented Generation on text documents to answer the user question, analysing information in a csv document, and making a summary of a document and using it to answer a question, and answering a question using information from two documents.
+
+### File Structure
+For this project we use the object oriented programming, putting functions and variables with the same nature into a classes to avoid repetition and improve code clarity. 
+We split the POC folder into several sections:
+
+- configurations: we put the configuration file in this folder. It contain the configurations including the LLM model names and paths, and prompts for the llm chains
+- data_model: this folder includes the data class we used in the code. Right now it includes a class for the user message that includes a string content and an identifier.
+- documents: we store the documents we use to upload and test on the POC agent in this folder
+- services: this folder contains the files where the main procedures of the code happens. This folder includes the "managers" of different classes like chat history, different documents, agent, and prompts. Each manager class contains the functions to serve for the specific group of entities in the code flow.
+- tools: this folder contains the files with the customised functions for the tools, custom argument classes for the tools, and a main tool file that initialise all the tools in a class neatly.
+- utils: this folder contains the utilities functions commonly used in different classes.
+- conversation_manager: this file is our main class of the POC that implements all the classes we explained above. It manages the outside layer of interaction with the user, and manages the persistance so that each user can have their individual conversation/notebook by setting a conversation id. At the bottom of the code, we defined a main function that instantiates an object of the class defined, setting up a pipeline for the conversation agent.
+- test_agent: in this notebook we run the conversation agent and test it with some documents and questions to evaluate the functionality of the agent. The questions are chosen to test the different tools we have in the POC.
+- test_UI: we are working on a basic UI program using streamlit.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The scripts and notebooks requires the user's environment to install several libraries from LangChain. The required libraries are stated in the [requirements](/home/kibaek.lee/working_folder/langchain_experiments/requirements.txt) text file. The required libraries can simply be installed using:
+```bash
+pip install -r requirements.txt
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
+The user can visit the Experiments to investigate the functions and pipelines selected in the POC code. The contents in each of the sub folders are explained in the Experiments section.
+For the POC, the class declared in the conversation_manager script is manually tested in the test_agent notebook. The user can run the test and modify the test code to learn about the functionalities individually. Otherwise, the user can run the script test_UI that is powered by streamlit. We created a simple UI that demonstrates the workflow of the conversation agent.
 
 ## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+We have recently implemented a set of customised tools in the POC pipeline. The program is now able to answer question by calling relevant documents from the local store, perform RAG, summary, and also comparison of two documents to answer the user questions more effectively. We plan to add more tools to the tool list according to use cases we discuss with our client.
+
+## References
+The code and design in this repository is mainly inspired by [LangChain](https://python.langchain.com/v0.2/docs/introduction/) and [DeepLearning.AI](https://www.deeplearning.ai/).

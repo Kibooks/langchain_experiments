@@ -1,0 +1,13 @@
+openai==1.40.3
+transformers==4.44.0
+streamlit==1.37.1
+wikipedia==1.4.0
+scikit-learn==1.5.1
+pydantic==2.8.2
+pandas==2.2.2
+tiktoken==0.7.0
+
+langchain==0.2.11
+langchain_chroma==0.1.2
+langchain_openai==0.1.21
+langchain_core==0.2.29
